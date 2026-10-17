@@ -21,7 +21,15 @@ Nền tảng web số hóa, quản lý và tra cứu điểm đến trên bản 
 ```
 npm start      # cần Node.js 18+; mở http://localhost:3000
 ```
-Cần Internet để tải nền bản đồ OpenStreetMap.
+Cần Internet để tải nền bản đồ OpenStreetMap. Hiện tại (tuần 1) trang chỉ hiển thị bản đồ và cho bấm để xem tọa độ; marker điểm đến sẽ lấy từ CSDL từ tuần 2.
+
+## Bản đồ, tile layer và attribution
+- Thư viện: Leaflet 1.9.4 (đặt trong `src/public/vendor/leaflet`).
+- Tile layer: `https://tile.openstreetmap.org/{z}/{x}/{y}.png`, dùng cho bản đồ tương tác, không tải hàng loạt/prefetch tile theo Tile Usage Policy của OSMF.
+- Attribution `© OpenStreetMap contributors` luôn hiển thị trên bản đồ, không được ẩn.
+
+## Cài đặt CSDL
+Sẽ bổ sung khi có schema (tuần 2). Thiết kế dữ liệu xem `docs/data-dictionary.md` và `docs/diagrams/erd.png`.
 
 ## Cấu trúc
 - `src/` mã nguồn (`server.js`, `public/`)

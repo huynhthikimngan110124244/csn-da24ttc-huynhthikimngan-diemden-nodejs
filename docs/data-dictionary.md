@@ -10,6 +10,7 @@ Sơ đồ: `docs/diagrams/erd.png`. Kiểu dữ liệu là đề xuất, có th�
 | password_hash | VARCHAR(255) | NOT NULL | Mật khẩu băm |
 | full_name | VARCHAR(100) | NOT NULL | |
 | role | VARCHAR(10) | NOT NULL, CHECK (admin/user) | |
+| status | VARCHAR(10) | NOT NULL, DEFAULT 'active' | active/locked |
 | created_at | TIMESTAMP | DEFAULT now() | |
 
 ## categories
@@ -17,6 +18,7 @@ Sơ đồ: `docs/diagrams/erd.png`. Kiểu dữ liệu là đề xuất, có th�
 | name | VARCHAR(80) | NOT NULL, UNIQUE | Văn hóa - lịch sử, Tâm linh, Sinh thái - thiên nhiên, Ẩm thực, Vui chơi - trải nghiệm, Check-in / đặc trưng |
 | slug | VARCHAR(100) | UNIQUE | |
 | description | TEXT | | |
+| status | VARCHAR(10) | NOT NULL, DEFAULT 'active' | Khóa thay cho xóa cứng khi danh mục đang được dùng |
 
 ## areas
 | id | SERIAL | PK | |
@@ -53,11 +55,12 @@ Quy tắc công bố: để chuyển sang `published` cần đủ tên, loại h
 | destination_id | INT | FK, ON DELETE CASCADE | |
 | file_path | VARCHAR(300) | NOT NULL | |
 | caption | VARCHAR(200) | | |
+| image_source | VARCHAR(300) | NOT NULL | Nguồn/quyền sử dụng ảnh (không dùng ảnh không rõ nguồn) |
 | is_cover | BOOLEAN | DEFAULT false | Ảnh đại diện |
 | sort_order | INT | DEFAULT 0 | |
 
 ## services / destination_services
-services(id PK, name UNIQUE); destination_services(destination_id FK, service_id FK, PK ghép) - quan hệ n-n.
+services(id PK, name UNIQUE, status); destination_services(destination_id FK, service_id FK, PK ghép) - quan hệ n-n.
 
 ## favorites
 | user_id | INT | PK, FK users | |
@@ -69,5 +72,12 @@ services(id PK, name UNIQUE); destination_services(destination_id FK, service_id
 | destination_id | INT | FK, NOT NULL | |
 | source_name | VARCHAR(150) | NOT NULL | |
 | source_url | VARCHAR(500) | | |
-| retrieved_at | DATE | | Ngày truy cập |
+| retrieved_at | DATE | | Ngày truy cập/cập nhật thông tin |
 | note | TEXT | | |
+
+## Ràng buộc nghiệp vụ
+- Không xóa cứng danh mục/dịch vụ đang được tham chiếu: chuyển `status` sang khóa.
+- Mật khẩu lưu dạng băm; email UNIQUE.
+- favorites: PK ghép (user_id, destination_id) nên không thêm trùng.
+- Giờ mở cửa, giá vé, liên hệ chỉ nhập khi có nguồn (ghi trong `data_sources`).
+- Marker trên bản đồ lấy tọa độ từ bảng `destinations`, không gắn cứng trong mã JavaScript.

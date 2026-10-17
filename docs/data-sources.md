@@ -17,6 +17,15 @@
 
 Đây là các trang tổng hợp/danh bạ (thứ cấp). Trước khi nhập chính thức cần đối chiếu với nguồn gốc: cổng thông tin du lịch/văn hóa của tỉnh, trang chính thức của đơn vị quản lý, và OpenStreetMap (tọa độ).
 
+## Tiêu chí nguồn dữ liệu
+1. Ưu tiên nguồn chính thức: cổng thông tin/du lịch của tỉnh, trang của đơn vị quản lý điểm đến, OpenStreetMap; trang tổng hợp/danh bạ chỉ dùng để lập danh sách ban đầu.
+2. Công khai, truy cập được; ghi tên nguồn, URL và ngày truy cập.
+3. Thông tin biến động (giờ mở cửa, giá vé, liên hệ) phải có nguồn và ngày cập nhật; không có nguồn thì để trống.
+4. Mỗi điểm đối chiếu ít nhất một nguồn trước khi công bố; thông tin mâu thuẫn giữa các nguồn phải kiểm chứng.
+5. Hình ảnh phải rõ nguồn/quyền sử dụng; không dùng ảnh không rõ nguồn trong bản công khai.
+6. Không tự suy diễn thông tin chưa có nguồn.
+7. Bản đồ nền: OpenStreetMap, hiển thị attribution; không tải hàng loạt tile từ máy chủ OSM.
+
 ## Quy tắc
 - Không nhập thông tin không có nguồn; tọa độ, giờ mở cửa, giá vé để trống cho đến khi có nguồn.
 - Mỗi điểm lưu nguồn vào bảng `data_sources`.
