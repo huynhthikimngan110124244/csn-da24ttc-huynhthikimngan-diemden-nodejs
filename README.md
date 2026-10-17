@@ -33,7 +33,7 @@ Sẽ bổ sung khi có schema (tuần 2). Thiết kế dữ liệu xem `docs/dat
 
 ## Cấu trúc
 - `src/` mã nguồn (`server.js`, `public/`)
-- `data/candidates.csv` điểm đến ứng viên + nguồn
+- `data/candidates.csv` danh sách điểm đến ứng viên (id, name, category, coord_status; thêm cột lat, lon khi đã xác minh tọa độ)
 - `docs/` Use Case, ERD, từ điển dữ liệu, nguồn dữ liệu
 - `progress-report/` báo cáo tiến độ hằng tuần
 - `thesis/` (doc, pdf, html, abs, refs), `setup/`
