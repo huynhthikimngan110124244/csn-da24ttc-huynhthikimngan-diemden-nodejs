@@ -1,0 +1,7 @@
+{
+  "name": "csn-da24ttc-huynhthikimngan-diemden-nodejs",
+  "version": "0.1.0",
+  "description": "Nền tảng số hóa thông tin điểm đến tích hợp bản đồ số (Thực tập đồ án cơ sở ngành)",
+  "scripts": { "start": "node src/server.js" },
+  "license": "UNLICENSED"
+}

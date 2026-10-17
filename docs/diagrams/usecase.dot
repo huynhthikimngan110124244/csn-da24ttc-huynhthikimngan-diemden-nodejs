@@ -1,0 +1,37 @@
+digraph UC {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+  labelloc=t; label="Sơ đồ Use Case - Nền tảng số hóa thông tin điểm đến tích hợp bản đồ số";
+  subgraph cluster_sys { label="Hệ thống"; style=rounded; color=gray40;
+    node [shape=ellipse];
+    UC01 [label="UC01 Quản lý danh mục"];
+    UC02 [label="UC02 Thêm/sửa/xóa điểm đến"];
+    UC03 [label="UC03 Chọn tọa độ trên bản đồ"];
+    UC04 [label="UC04 Tải ảnh điểm đến"];
+    UC05 [label="UC05 Kiểm tra dữ liệu & tọa độ"];
+    UC06 [label="UC06 Đổi trạng thái\nDraft/Published/Inactive"];
+    UC07 [label="UC07 Thống kê cơ bản"];
+    UC08 [label="UC08 Xem bản đồ & marker"];
+    UC09 [label="UC09 Tìm kiếm điểm đến"];
+    UC10 [label="UC10 Lọc theo loại hình/khu vực/..."];
+    UC11 [label="UC11 Xem chi tiết điểm đến"];
+    UC12 [label="UC12 Xem điểm đến lân cận\n(Haversine, bán kính)"];
+    UC13 [label="UC13 Đăng ký / Đăng nhập"];
+    UC14 [label="UC14 Lưu/bỏ điểm yêu thích"];
+    UC15 [label="UC15 Xem danh sách yêu thích"];
+  }
+  KHACH [shape=box, label="«actor»\nNgười dùng công khai"];
+  USER  [shape=box, label="«actor»\nNgười dùng đăng nhập"];
+  ADMIN [shape=box, label="«actor»\nQuản trị viên / Biên tập viên"];
+  USER -> KHACH [arrowhead=empty, label="kế thừa"];
+  ADMIN -> {UC01 UC02 UC06 UC07} [arrowhead=none];
+  KHACH -> {UC08 UC09 UC10 UC11 UC12 UC13} [arrowhead=none];
+  USER -> {UC14 UC15} [arrowhead=none];
+  UC02 -> UC03 [style=dashed, label="«include»"];
+  UC02 -> UC04 [style=dashed, label="«include»"];
+  UC02 -> UC05 [style=dashed, label="«include»"];
+  UC06 -> UC05 [style=dashed, label="«include»"];
+  UC09 -> UC08 [style=dashed, label="«include» (đồng bộ list/map)"];
+  UC10 -> UC09 [style=dashed, label="«extend»", dir=back];
+  UC12 -> UC11 [style=dashed, label="«extend»"];
+  UC14 -> UC13 [style=dashed, label="«include»"];
+}
