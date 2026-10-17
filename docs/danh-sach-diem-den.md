@@ -5,7 +5,7 @@ Chỉ gồm tên và loại hình; thông tin còn lại (địa chỉ, tọa đ
 ## Sinh thái - thiên nhiên (6)
 - Ao Bà Om
 - Biển Ba Động
-- Khu du lịch sinh thái Déjà Vu Huỳnh Kha
+- Khu du lịch Huỳnh Kha
 - Cù lao Tân Quy
 - Cù lao Long Trị - Cồn Bàng
 - Rừng ngập mặn Long Khánh
