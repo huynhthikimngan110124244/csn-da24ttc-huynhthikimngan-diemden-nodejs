@@ -21,14 +21,11 @@
 ## Quy tắc
 - Không nhập thông tin không có nguồn; tọa độ, giờ mở cửa, giá vé để trống cho đến khi có nguồn.
 - Mỗi điểm lưu nguồn vào bảng `data_sources`.
-- Danh sách ứng viên: `data/candidates.csv` (43 điểm, tọa độ đều "chờ xác minh").
+- Danh sách ứng viên: `data/candidates.csv` (43 điểm, chỉ gồm tên và loại hình).
 
 ## Phạm vi loại hình
 Theo đề cương, "điểm đến" gồm cả văn hóa - lịch sử, tâm linh, sinh thái, ẩm thực, vui chơi - trải nghiệm, check-in/địa điểm đặc trưng, không chỉ điểm du lịch. Danh sách hiện có: Tâm linh 9, Ẩm thực 18, Sinh thái 6, Check-in/đặc trưng 6, Văn hóa - lịch sử 2, Vui chơi - trải nghiệm 2.
 
 ## Còn thiếu / cần làm
-- Nhóm **vui chơi - trải nghiệm** (khu vui chơi, rạp, công viên, quảng trường...) và **văn hóa - lịch sử** còn ít; chưa tìm được nguồn cho các điểm vui chơi giải trí.
-- Cần địa chỉ cụ thể cho Chợ Trà Vinh, các làng nghề Ba Động, Bánh xèo Long Bình 2, Khúc Ban Chiều.
-- Cần xác nhận trùng lặp: Khu du lịch Huỳnh Kha / Déjà Vu Huỳnh Kha; Cù lao Long Trị.
-- Danh bạ quán ăn/cà phê thay đổi nhanh: kiểm tra quán còn hoạt động trước khi công bố.
-- Địa chỉ cũ/mới (Ao Bà Om, Chùa Âng, Mặc Bắc) và Thiên hậu cung (nguồn mâu thuẫn) cần đối chiếu.
+- Nhóm vui chơi - trải nghiệm và văn hóa - lịch sử còn ít (2 điểm mỗi nhóm).
+- Kiểm chứng thông tin từng điểm (địa chỉ, tọa độ, còn hoạt động) và xác nhận các điểm có thể trùng nhau (Huỳnh Kha / Déjà Vu, Cù lao Long Trị) trước khi nhập.
