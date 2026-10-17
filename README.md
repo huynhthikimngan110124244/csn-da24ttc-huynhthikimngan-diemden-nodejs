@@ -7,7 +7,7 @@ Thực tập đồ án cơ sở ngành - Khoa Công nghệ Thông tin, Trường
 - GVHD: ThS. Nguyễn Ngọc Đan Thanh
 
 ## Mô tả
-Nền tảng web số hóa, quản lý và tra cứu điểm đến trên bản đồ số (Leaflet + OpenStreetMap) cho một địa bàn cụ thể (dự kiến Trà Vinh), bộ dữ liệu thử nghiệm 30-50 điểm. Công nghệ: Node.js, PostgreSQL, HTML5, CSS3, Bootstrap 5, JavaScript, Leaflet, OpenStreetMap.
+Nền tảng web số hóa, quản lý và tra cứu điểm đến trên bản đồ số (Leaflet + OpenStreetMap) cho một địa bàn cụ thể (Trà Vinh), bộ dữ liệu thử nghiệm 30-50 điểm. Công nghệ: Node.js, PostgreSQL, HTML5, CSS3, Bootstrap 5, JavaScript, Leaflet, OpenStreetMap.
 
 ## Tiến độ
 | Tuần | Nội dung | Trạng thái |
