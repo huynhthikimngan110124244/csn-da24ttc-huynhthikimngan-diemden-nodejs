@@ -1,0 +1,25 @@
+id,name,category,address_as_stated,source_ids,lat,lon,coord_status,note
+1,Ao Bà Om,Sinh thái - thiên nhiên,"Khóm 3, Lương Hòa, Tp. Trà Vinh (S1); ấp Tà Cú, P. Nguyệt Hóa (S2)",S1;S2;S3;S4,,,chờ xác minh,Hai nguồn ghi địa chỉ hành chính khác nhau (cũ/mới) - cần đối chiếu
+2,Chùa Âng,Tâm linh,"Quốc lộ 53, khóm 4, P. Nguyệt Hóa (S2); Lương Hòa, Châu Thành (S1)",S1;S2;S4,,,chờ xác minh,Tên Khmer Wat Angkor Raig Borei (S4)
+3,Bảo tàng Văn hóa dân tộc Khmer,Văn hóa - lịch sử,"Nguyễn Du, Phường 8, Trà Vinh (S1)",S1;S4,,,chờ xác minh,Cần giờ mở cửa/giá vé từ nguồn chính thức
+4,Chùa Hang (Wat Kompong Ch'rây),Tâm linh,"54, TT. Châu Thành, Châu Thành (S1); khóm 3, TT Châu Thành (S4)",S1;S3;S4,,,chờ xác minh,Trong khuôn viên có sân chim và xưởng điêu khắc gỗ (S4)
+5,Chùa Vàm Ray,Tâm linh,"Ấp Vàm Rây, xã Hàm Giang (S2); Hàm Giang, Trà Cú (S1)",S1;S2;S3,,,chờ xác minh,
+6,Chùa Cò (Chùa Nodol),Tâm linh,"Ấp Giồng Lớn, xã Đại An (S2); TL914, Đại An, Trà Cú (S1)",S1;S2,,,chờ xác minh,
+7,Nhà thờ Công giáo Mặc Bắc,Tâm linh,"QL60, Long Thới, Tiểu Cần (S1); xã Tân Hòa (S2)",S1;S2,,,chờ xác minh,Hai nguồn ghi xã khác nhau - cần đối chiếu
+8,Thiền viện Trúc Lâm Trà Vinh,Tâm linh,"Ấp Khoán Tiều, thị xã Duyên Hải (S1)",S1,,,chờ xác minh,
+9,Đền thờ Bác Hồ,Văn hóa - lịch sử,"30 tháng 4, Long Đức (S1)",S1,,,chờ xác minh,
+10,Thiên hậu cung Trà Vinh,Tâm linh,"145 Nguyễn Đáng, Phường 7 (S1)",S1,,,chờ xác minh,Nguồn S1 tự mâu thuẫn (mô tả nằm ở TT Tiểu Cần) - phải kiểm chứng trước khi dùng
+11,Cánh đồng diều Trà Vinh,Check-in / đặc trưng,"Long Đức (S1)",S1,,,chờ xác minh,
+12,Biển Ba Động,Sinh thái - thiên nhiên,"Trường Long Hòa, Duyên Hải (S1;S2;S3;S4)",S1;S2;S3;S4,,,chờ xác minh,Cách TP Trà Vinh khoảng 50 km (S3;S4)
+13,Khu du lịch Huỳnh Kha,Sinh thái - thiên nhiên,"P. Long Đức (S2)",S2,,,chờ xác minh,
+14,Farmstay Đất Cù Lao,Vui chơi - trải nghiệm,"Cảng cá Láng Chim, P. Trường Long Hòa (S2)",S2,,,chờ xác minh,
+15,Cù lao Tân Quy,Sinh thái - thiên nhiên,"Xã An Phú Tân, Cầu Kè (S2;S3)",S2;S3,,,chờ xác minh,
+16,Cù lao Long Trị - Cồn Bàng,Sinh thái - thiên nhiên,"P. Long Đức (S2)",S2,,,chờ xác minh,
+17,Điện gió Duyên Hải,Check-in / đặc trưng,"Ấp Định An, xã Đông Hải (S2)",S2,,,chờ xác minh,
+18,Rừng ngập mặn Long Khánh,Sinh thái - thiên nhiên,"Long Khánh, Duyên Hải (S2;S3)",S2;S3,,,chờ xác minh,
+19,Phước Minh Cung (Chùa Ông),Tâm linh,"44 Điện Biên Phủ, P. Trà Vinh (S2)",S2;S3,,,chờ xác minh,
+20,Chùa Ông Mẹt,Tâm linh,"1 Lê Lợi, P. Trà Vinh (S2)",S2,,,chờ xác minh,
+21,Điểm du lịch cộng đồng Cồn Chim,Vui chơi - trải nghiệm,"Xã Hòa Minh, Châu Thành (S3)",S3;S4,,,chờ xác minh,"Có món bánh xèo, bánh nắn lá do hộ dân làm (S3)"
+22,Làng Đáy biển Động Cao,Check-in / đặc trưng,"Gần Ba Động (S4)",S4,,,chờ xác minh,Cần địa chỉ cụ thể
+23,Làng muối Cồn Cù,Check-in / đặc trưng,"Gần Ba Động (S4)",S4,,,chờ xác minh,Cần địa chỉ cụ thể
+24,Làng dưa hấu Ba Động,Check-in / đặc trưng,"Gần Ba Động (S4)",S4,,,chờ xác minh,Cần địa chỉ cụ thể
