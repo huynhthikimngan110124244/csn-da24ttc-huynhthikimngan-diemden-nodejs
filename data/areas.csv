@@ -1,0 +1,18 @@
+"id","name","level","parent_id"
+1,"Vĩnh Long","province",NULL
+2,"Phường Nguyệt Hóa","ward",1
+3,"Xã Châu Thành","ward",1
+4,"Xã Hàm Giang","ward",1
+5,"Phường Long Đức","ward",1
+6,"Phường Trường Long Hòa","ward",1
+7,"Xã Đông Hải","ward",1
+8,"Xã Song Lộc","ward",1
+9,"Phường Trà Vinh","ward",1
+10,"Xã An Phú Tân","ward",1
+11,"Xã Hòa Minh","ward",1
+12,"Xã Đại An","ward",1
+13,"Xã Tam Ngãi","ward",1
+14,"Xã Nhị Long","ward",1
+15,"Xã Vinh Kim","ward",1
+16,"Xã Tân Hòa","ward",1
+17,"Xã Long Thành","ward",1

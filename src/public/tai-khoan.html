@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Đăng nhập / Đăng ký - Bản đồ điểm đến Trà Vinh</title>
+        <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+    </head>
+    <body>
+        <header>
+            <div class="container d-flex align-items-center gap-3 flex-wrap">
+                <a href="/" class="btn btn-sm btn-outline-light">&larr; Về bản đồ</a>
+                <span class="fw-semibold">Bản đồ điểm đến Trà Vinh</span>
+            </div>
+        </header>
+        <main class="container">
+            <div class="box">
+                <div class="card">
+                    <div class="card-body">
+                        <ul class="nav nav-pills nav-fill mb-3">
+                            <li class="nav-item">
+                                <button type="button" id="tabLogin" class="nav-link active">Đăng nhập</button>
+                            </li>
+                            <li class="nav-item">
+                                <button type="button" id="tabReg" class="nav-link">Đăng ký</button>
+                            </li>
+                        </ul>
+                        <form id="loginForm" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" for="lEmail">Email</label>
+                                <input id="lEmail" type="email" class="form-control" autocomplete="username" maxlength="150">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="lPass">Mật khẩu</label>
+                                <input id="lPass" type="password" class="form-control" autocomplete="current-password">
+                            </div>
+                            <div id="lErr" class="alert alert-danger py-2 d-none" role="alert"></div>
+                            <button type="submit" class="btn btn-success w-100">Đăng nhập</button>
+                            <div class="small text-muted mt-3 text-center">
+                                Chưa có tài khoản? 
+                                <a href="/dang-ky" id="chuyenDangKy">Đăng ký ngay</a>
+                            </div>
+                        </form>
+                        <form id="regForm" class="d-none" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" for="rName">Họ tên</label>
+                                <input id="rName" class="form-control" autocomplete="name" maxlength="100">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="rEmail">Email</label>
+                                <input id="rEmail" type="email" class="form-control" autocomplete="username" maxlength="150">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="rPass">
+                                    Mật khẩu
+                                    <span class="text-muted small">
+                                        (ít nhất 8 ký tự)
+                                    </span>    
+                                </label>
+                                <input id="rPass" type="password" class="form-control" autocomplete="new-password" maxlength="100">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="rPass2">
+                                    Nhập lại mật khẩu
+                                </label>
+                                <input id="rPass2" type="password" class="form-control" autocomplete="new-password" maxlength="100">
+                            </div>
+                            <div id="rErr" class="alert alert-danger py-2 d-none" role="alert"></div>
+                            <button type="submit" class="btn btn-success w-100">Tạo tài khoản</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <script src="/js/tai-khoan.js"></script>
+    </body>
+</html>

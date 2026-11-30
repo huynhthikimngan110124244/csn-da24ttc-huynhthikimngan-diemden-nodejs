@@ -1,11 +1,157 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bản đồ điểm đến - bản mẫu tuần 1</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif}#bar{padding:8px 12px;background:#0b5;color:#fff;font-size:14px}#map{height:calc(100% - 38px)}</style>
-</head><body>
-<div id="bar">Bản đồ Leaflet + OpenStreetMap (bản mẫu tuần 1) - <span id="info"></span></div>
-<div id="map"></div>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bản đồ điểm đến Trà Vinh</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <style>
+      html,body{height:100%;margin:0}
+      body{display:flex;flex-direction:column;font-family:system-ui,sans-serif}
+      header{background:#0b5;color:#fff;padding:8px 12px}
+      header .title{font-weight:600}
+      #main{flex:1;display:flex;min-height:0}
+      #side{width:340px;max-width:40%;display:flex;flex-direction:column;border-right:1px solid #dee2e6;background:#fff}
+      #list{overflow:auto;flex:1}
+      #list .item{cursor:pointer;padding:8px 12px;border-bottom:1px solid #eee}
+      #list .item:hover{background:#f1f8f4}
+      #list .name{font-weight:600}
+      #map{flex:1}
+      /* Nút trong popup: màu cố định, không hiệu ứng (hover/focus/chuyển động) */
+      .leaflet-container a.popup-btn,.leaflet-container a.popup-btn:hover,.leaflet-container a.popup-btn:focus,.leaflet-container a.popup-btn:active{display:inline-block;background:#198754;color:#fff;border:0;border-radius:4px;padding:4px 12px;font-size:14px;text-decoration:none;transition:none;box-shadow:none;outline:none}
+      .popup-img{width:100%;max-height:120px;object-fit:cover;border-radius:4px;margin-bottom:6px}
+      @media (max-width:768px){#main{flex-direction:column-reverse}#side{width:100%;max-width:none;height:38%;border-right:0;border-top:1px solid #dee2e6}#map{flex:1}}
+      /* Định dạng icon dịch vụ trên bản đồ */
+      .icon-dich-vu {
+      background-color: white;
+      border: 2px solid #198754;
+      border-radius: 50%;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px #00000040;
+      }
+      /* Khung thông tin chỉ đường */
+      #main {
+          position: relative;
+      }
+      #khungChiDuong {
+          position: absolute;
+          top: 15px;
+          right: 15px;
+          width: 270px;
+          max-width: calc(100% - 30px);
+          max-height: calc(100% - 30px);
+          overflow-y: auto;
+          z-index: 1000;
+          background-color: white;
+          border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="title me-2">Bản đồ điểm đến Trà Vinh</span>
+        <input id="q" type="search" class="form-control form-control-sm" style="max-width:260px" placeholder="Tìm theo tên, địa chỉ, loại..." aria-label="Tìm kiếm điểm đến">
+        <select id="cat" class="form-select form-select-sm" style="max-width:220px" aria-label="Lọc theo loại hình"><option value="">Tất cả loại hình</option></select>
+        <!-- Nút xác định vị trí người dùng -->
+        <button id="nutViTri"
+                type="button"
+                class="btn btn-outline-light btn-sm">
+            📍 Vị trí của tôi
+        </button>
+        <!-- Chọn bán kính tìm kiếm -->
+        <select id="banKinhTimKiem"
+                class="form-select form-select-sm"
+                style="width:auto">
+            <option value="1">1 km</option>
+            <option value="2">2 km</option>
+            <option value="5" selected>5 km</option>
+            <option value="10">10 km</option>
+            <option value="20">20 km</option>
+        </select>
+
+        <!-- Nút tìm kiếm gần người dùng -->
+        <button id="nutTimGanToi"
+                type="button"
+                class="btn btn-light btn-sm">
+            🔍 Tìm gần tôi
+        </button>
+
+        <!-- Nút hủy tìm kiếm -->
+        <button id="nutHuyTimKiem"
+                type="button"
+                class="btn btn-outline-light btn-sm d-none">
+            Hủy
+        </button>
+        <span id="info" class="small ms-1"></span>
+        <div id="auth" class="d-flex align-items-center gap-2 ms-auto"></div>
+      </div>
+    </header>
+<div id="main">
+  <aside id="side">
+    <div id="list" aria-live="polite"></div>
+  </aside>
+  <div id="map"></div>
+  <!-- Khung thông tin chỉ đường -->
+  <div id="khungChiDuong" class="card shadow d-none">
+      <div class="card-body">
+          <h6 class="text-success fw-bold">
+              ➤ Thông tin chỉ đường
+          </h6>
+          <!-- Chọn phương tiện di chuyển -->
+          <div class="mb-3">
+              <label for="phuongTien" class="small mb-1">
+                  Chọn phương tiện:
+              </label>
+              <select id="phuongTien"
+                      class="form-select form-select-sm">
+                  <option value="car">🚗 Ô tô</option>
+                  <option value="bike">🚲 Xe đạp</option>
+                  <option value="foot">🚶 Đi bộ</option>
+              </select>
+          </div>
+          <hr>
+          <div class="small text-muted">
+              Điểm xuất phát
+          </div>
+          <div class="fw-semibold mb-2">
+              Vị trí của bạn
+          </div>
+          <div class="small text-muted">
+              Điểm đến
+          </div>
+          <div id="tenDiemDen"
+              class="fw-semibold mb-2">
+          </div>
+          <hr>
+          <div>Khoảng cách đường bộ:</div>
+          <div id="khoangCachChiDuong"
+              class="fs-4 text-success fw-bold">
+          </div>
+          <div>Thời gian dự kiến:</div>
+          <div id="thoiGianChiDuong"
+              class="fs-4 text-success fw-bold">
+          </div>
+          <!-- Hiển thị phương tiện đang sử dụng -->
+          <div class="small text-muted mb-3">
+              Phương tiện:
+              <span id="tenPhuongTien">Ô tô</span>
+          </div>
+          <button id="nutXoaTuyenDuong"
+                  type="button"
+                  class="btn btn-outline-danger btn-sm w-100">
+              Xóa tuyến đường
+          </button>
+      </div>
+  </div>
+</div>
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/map.js"></script>
-</body></html>
+<script src="js/auth.js"></script>
+</body>
+</html>

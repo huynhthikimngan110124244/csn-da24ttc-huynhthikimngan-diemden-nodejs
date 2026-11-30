@@ -1,0 +1,45 @@
+# Chạy toàn bộ hệ thống bằng một lệnh:   cd docker && docker compose up -d --build
+# Gồm 2 dịch vụ: db (PostgreSQL) và app (Node.js). Cấu hình mật khẩu đặt trong docker/.env (xem .env.example).
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Hay tao file docker/.env tu .env.example va dat POSTGRES_PASSWORD}
+      POSTGRES_DB: diemden
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # dữ liệu CSDL được giữ lại khi xóa/tạo lại container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d diemden"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: ..                            # thư mục gốc của repo
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy           # chờ PostgreSQL sẵn sàng rồi mới chạy ứng dụng
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/diemden   # "db" là tên dịch vụ ở trên
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@diemden.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Hay dat ADMIN_PASSWORD trong docker/.env}
+    healthcheck:                             # báo "healthy" khi web trả lời được (xem bằng: docker compose ps)
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/categories > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    ports:
+      - "${APP_PORT:-3000}:3000"             # mở http://localhost:3000
+    volumes:
+      - uploads:/app/uploads                 # ảnh tải lên được giữ lại
+
+volumes:
+  pgdata:
+  uploads:

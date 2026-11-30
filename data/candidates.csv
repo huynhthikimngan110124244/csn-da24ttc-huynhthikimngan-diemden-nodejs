@@ -1,44 +1,44 @@
-id,name,category,address_as_stated,source_ids,lat,lon,coord_status,note
-1,Ao Bà Om,Sinh thái - thiên nhiên,"Khóm 3, Lương Hòa, Tp. Trà Vinh (S1); ấp Tà Cú, P. Nguyệt Hóa (S2)",S1;S2;S3;S4,,,chờ xác minh,Hai nguồn ghi địa chỉ hành chính khác nhau (cũ/mới) - cần đối chiếu
-2,Chùa Âng,Tâm linh,"Quốc lộ 53, khóm 4, P. Nguyệt Hóa (S2); Lương Hòa, Châu Thành (S1)",S1;S2;S4,,,chờ xác minh,Tên Khmer Wat Angkor Raig Borei (S4)
-3,Bảo tàng Văn hóa dân tộc Khmer,Văn hóa - lịch sử,"Nguyễn Du, Phường 8, Trà Vinh (S1)",S1;S4,,,chờ xác minh,Cần giờ mở cửa/giá vé từ nguồn chính thức
-4,Chùa Hang (Wat Kompong Ch'rây),Tâm linh,"54, TT. Châu Thành, Châu Thành (S1); khóm 3, TT Châu Thành (S4)",S1;S3;S4,,,chờ xác minh,Trong khuôn viên có sân chim và xưởng điêu khắc gỗ (S4)
-5,Chùa Vàm Ray,Tâm linh,"Ấp Vàm Rây, xã Hàm Giang (S2); Hàm Giang, Trà Cú (S1)",S1;S2;S3,,,chờ xác minh,
-6,Chùa Cò (Chùa Nodol),Tâm linh,"Ấp Giồng Lớn, xã Đại An (S2); TL914, Đại An, Trà Cú (S1)",S1;S2,,,chờ xác minh,
-7,Nhà thờ Công giáo Mặc Bắc,Tâm linh,"QL60, Long Thới, Tiểu Cần (S1); xã Tân Hòa (S2)",S1;S2,,,chờ xác minh,Hai nguồn ghi xã khác nhau - cần đối chiếu
-8,Thiền viện Trúc Lâm Trà Vinh,Tâm linh,"Ấp Khoán Tiều, thị xã Duyên Hải (S1)",S1,,,chờ xác minh,
-9,Đền thờ Bác Hồ,Văn hóa - lịch sử,"30 tháng 4, Long Đức (S1)",S1,,,chờ xác minh,
-10,Thiên hậu cung Trà Vinh,Tâm linh,"145 Nguyễn Đáng, Phường 7 (S1)",S1,,,chờ xác minh,Nguồn S1 tự mâu thuẫn (mô tả nằm ở TT Tiểu Cần) - phải kiểm chứng trước khi dùng
-11,Cánh đồng diều Trà Vinh,Check-in / đặc trưng,Long Đức (S1),S1,,,chờ xác minh,
-12,Biển Ba Động,Sinh thái - thiên nhiên,"Trường Long Hòa, Duyên Hải (S1;S2;S3;S4)",S1;S2;S3;S4,,,chờ xác minh,Cách TP Trà Vinh khoảng 50 km (S3;S4)
-13,Khu du lịch sinh thái Déjà Vu Huỳnh Kha,Sinh thái - thiên nhiên,"P. Long Đức (S2); Dương Duy Khương, P. 4 (S7)",S2;S7,,,chờ xác minh,"Nhiều khả năng cùng một địa điểm với ""Khu du lịch Huỳnh Kha"" (S2) - cần xác nhận; quán Deja Vu Cafe (S6) nằm trong khu này"
-14,Farmstay Đất Cù Lao,Vui chơi - trải nghiệm,"Cảng cá Láng Chim, P. Trường Long Hòa (S2)",S2,,,chờ xác minh,
-15,Cù lao Tân Quy,Sinh thái - thiên nhiên,"Xã An Phú Tân, Cầu Kè (S2;S3)",S2;S3,,,chờ xác minh,
-16,Cù lao Long Trị - Cồn Bàng,Sinh thái - thiên nhiên,P. Long Đức (S2),S2;S7,,,chờ xác minh,"S7 ghi ""Khu du lịch sinh thái Cù lao Long Trị"" (Ấp Long Trị) - cần xác nhận cùng địa điểm"
-17,Điện gió Duyên Hải,Check-in / đặc trưng,"Ấp Định An, xã Đông Hải (S2)",S2,,,chờ xác minh,
-18,Rừng ngập mặn Long Khánh,Sinh thái - thiên nhiên,"Long Khánh, Duyên Hải (S2;S3)",S2;S3,,,chờ xác minh,
-19,Phước Minh Cung (Chùa Ông),Tâm linh,"44 Điện Biên Phủ, P. Trà Vinh (S2)",S2;S3,,,chờ xác minh,
-20,Chùa Ông Mẹt,Tâm linh,"1 Lê Lợi, P. Trà Vinh (S2)",S2,,,chờ xác minh,
-21,Điểm du lịch cộng đồng Cồn Chim,Vui chơi - trải nghiệm,"Xã Hòa Minh, Châu Thành (S3)",S3;S4,,,chờ xác minh,"Có món bánh xèo, bánh nắn lá do hộ dân làm (S3)"
-22,Làng Đáy biển Động Cao,Check-in / đặc trưng,Gần Ba Động (S4),S4,,,chờ xác minh,Cần địa chỉ cụ thể
-23,Làng muối Cồn Cù,Check-in / đặc trưng,Gần Ba Động (S4),S4,,,chờ xác minh,Cần địa chỉ cụ thể
-24,Làng dưa hấu Ba Động,Check-in / đặc trưng,Gần Ba Động (S4),S4,,,chờ xác minh,Cần địa chỉ cụ thể
-25,Bánh canh Bến Có,Ẩm thực,"Quốc lộ 53, ấp Bến Có, xã Nguyệt Hóa, Châu Thành (S8); QL53, Nguyệt Hóa (S10, tên ""Út Hảo"")",S8;S9;S10,,,chờ xác minh,"Đặc sản; S9 ghi ""dưới chân cầu Bến Có"""
-26,Bún nước lèo Hương Trà,Ẩm thực,"260 Phạm Ngũ Lão, P. 1, Tp. Trà Vinh (S5)",S5,,,chờ xác minh,
-27,Hủ tiếu Xí Quách A Linh,Ẩm thực,"260 Lê Lợi, P. 2, Tp. Trà Vinh (S5)",S5,,,chờ xác minh,
-28,Bún riêu cua Thảo My,Ẩm thực,"310 Phan Đình Phùng, P. 7, Tp. Trà Vinh (S5)",S5,,,chờ xác minh,
-29,Bánh xèo Long Bình 2,Ẩm thực,"Đồng Khởi Nối Dài, Khóm 8, P. 6, Tp. Trà Vinh (S5)",S5,,,chờ xác minh,Thiếu số nhà
-30,3 Miền - Bún đậu mắm tôm,Ẩm thực,"2/14 Đường 19 Tháng 5, P. 1, Tp. Trà Vinh (S5;S7)",S5;S7,,,chờ xác minh,
-31,Nhà hàng La Vang - Ẩm thực Việt,Ẩm thực,"45B Phạm Ngũ Lão, Khóm 4, P. 1, Tp. Trà Vinh (S7)",S7,,,chờ xác minh,
-32,Atata - Nhà hàng ẩm thực,Ẩm thực,"133 Lê Lợi, P. 1, Tp. Trà Vinh (S7)",S7,,,chờ xác minh,
-33,Bún bò Huế 19,Ẩm thực,"19 Lê Lợi, P. 4, Tp. Trà Vinh (S5)",S5,,,chờ xác minh,
-34,Dimsum Quận Nhất - Ẩm thực Trung Hoa,Ẩm thực,"296A Phạm Ngũ Lão, P. 1, Tp. Trà Vinh (S5)",S5,,,chờ xác minh,
-35,CT Quán - Món nướng & Coffee,Ẩm thực,"110 Bạch Đằng, P. 4, Tp. Trà Vinh (S5)",S5,,,chờ xác minh,
-36,Chợ Trà Vinh,Check-in / đặc trưng,Chưa có địa chỉ (S10),S10,,,chờ xác minh,Chợ nổi tiếng với cá khoai (S10); cần địa chỉ
-37,Cát Tường - The Coffee House,Ẩm thực,"275 Phạm Ngũ Lão, P. 1, Tp. Trà Vinh (S6;S7)",S6;S7,,,chờ xác minh,Quán cà phê
-38,Cafe De Paris - Phạm Ngũ Lão,Ẩm thực,"200 Phạm Ngũ Lão, P. 1, Tp. Trà Vinh (S6;S7)",S6;S7,,,chờ xác minh,Quán cà phê
-39,1983 Coffee & Pizza,Ẩm thực,"2 Nguyễn Thái Học, P. 1, Tp. Trà Vinh (S6;S7)",S6;S7,,,chờ xác minh,Quán cà phê
-40,Coc Cafe - Phạm Ngũ Lão,Ẩm thực,"441 Phạm Ngũ Lão, Khóm 4, P. 1, Tp. Trà Vinh (S6)",S6,,,chờ xác minh,Quán cà phê
-41,Khúc Ban Chiều,Ẩm thực,"398 Nguyễn Thị Minh Khai, Tp. Trà Vinh (S6)",S6,,,chờ xác minh,Quán cà phê; thiếu phường
-42,Funny House - Kem cuộn Thái Lan,Ẩm thực,"47 Đồng Khởi, Khóm 7, P. 6, Tp. Trà Vinh (S6)",S6,,,chờ xác minh,
-43,Koreno - Mì cay,Ẩm thực,"99A Kho Dầu, P. 5, Tp. Trà Vinh (S5)",S5,,,chờ xác minh,
+id,name,category,coord_status
+1,Ao Bà Om,Sinh thái - thiên nhiên,chờ xác minh
+2,Chùa Âng,Tâm linh,chờ xác minh
+3,Bảo tàng Văn hóa dân tộc Khmer,Văn hóa - lịch sử,chờ xác minh
+4,Chùa Hang (Wat Kompong Ch'rây),Tâm linh,chờ xác minh
+5,Chùa Vàm Ray,Tâm linh,chờ xác minh
+6,Chùa Cò (Chùa Nodol),Tâm linh,chờ xác minh
+7,Nhà thờ Công giáo Mặc Bắc,Tâm linh,chờ xác minh
+8,Thiền viện Trúc Lâm Trà Vinh,Tâm linh,chờ xác minh
+9,Đền thờ Bác Hồ,Văn hóa - lịch sử,chờ xác minh
+10,Thiên hậu cung Trà Vinh,Tâm linh,chờ xác minh
+11,Cánh đồng diều Trà Vinh,Check-in / đặc trưng,chờ xác minh
+12,Biển Ba Động,Sinh thái - thiên nhiên,chờ xác minh
+13,Khu du lịch Huỳnh Kha,Sinh thái - thiên nhiên,chờ xác minh
+14,Farmstay Đất Cù Lao,Vui chơi - trải nghiệm,chờ xác minh
+15,Cù lao Tân Quy,Sinh thái - thiên nhiên,chờ xác minh
+16,Cù lao Long Trị - Cồn Bàng,Sinh thái - thiên nhiên,chờ xác minh
+17,Điện gió Duyên Hải,Check-in / đặc trưng,chờ xác minh
+18,Rừng ngập mặn Long Khánh,Sinh thái - thiên nhiên,chờ xác minh
+19,Phước Minh Cung (Chùa Ông),Tâm linh,chờ xác minh
+20,Chùa Ông Mẹt,Tâm linh,chờ xác minh
+21,Điểm du lịch cộng đồng Cồn Chim,Vui chơi - trải nghiệm,chờ xác minh
+22,Làng Đáy biển Động Cao,Check-in / đặc trưng,chờ xác minh
+23,Làng muối Cồn Cù,Check-in / đặc trưng,chờ xác minh
+24,Làng dưa hấu Ba Động,Check-in / đặc trưng,chờ xác minh
+25,Bánh canh Bến Có,Ẩm thực,chờ xác minh
+26,Bún nước lèo Hương Trà,Ẩm thực,chờ xác minh
+27,Hủ tiếu Xí Quách A Linh,Ẩm thực,chờ xác minh
+28,Bún riêu cua Thảo My,Ẩm thực,chờ xác minh
+29,Bánh xèo Long Bình 2,Ẩm thực,chờ xác minh
+30,3 Miền - Bún đậu mắm tôm,Ẩm thực,chờ xác minh
+31,Nhà hàng La Vang - Ẩm thực Việt,Ẩm thực,chờ xác minh
+32,Atata - Nhà hàng ẩm thực,Ẩm thực,chờ xác minh
+33,Bún bò Huế 19,Ẩm thực,chờ xác minh
+34,Dimsum Quận Nhất - Ẩm thực Trung Hoa,Ẩm thực,chờ xác minh
+35,CT Quán - Món nướng & Coffee,Ẩm thực,chờ xác minh
+36,Chợ Trà Vinh,Check-in / đặc trưng,chờ xác minh
+37,Cát Tường - The Coffee House,Ẩm thực,chờ xác minh
+38,Cafe De Paris - Phạm Ngũ Lão,Ẩm thực,chờ xác minh
+39,1983 Coffee & Pizza,Ẩm thực,chờ xác minh
+40,Coc Cafe - Phạm Ngũ Lão,Ẩm thực,chờ xác minh
+41,Khúc Ban Chiều,Ẩm thực,chờ xác minh
+42,Funny House - Kem cuộn Thái Lan,Ẩm thực,chờ xác minh
+43,Koreno - Mì cay,Ẩm thực,chờ xác minh

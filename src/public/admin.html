@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản trị điểm đến</title>
+<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+  body{background:#f6f8f7;font-family:system-ui,sans-serif}
+  .topbar{background:#0b5;color:#fff}
+  #pickMap{height:300px;border:1px solid #ced4da;border-radius:4px}
+  .thumb{width:110px;height:80px;object-fit:cover;border-radius:4px}
+  td.name{min-width:220px}
+</style>
+</head><body>
+<div class="topbar py-2"><div class="container d-flex align-items-center gap-2 flex-wrap">
+  <strong>Quản trị dữ liệu điểm đến</strong>
+  <a href="/" class="btn btn-sm btn-outline-light ms-3">Xem bản đồ công khai</a>
+  <span id="who" class="ms-auto small"></span>
+  <button id="logout" class="btn btn-sm btn-light d-none">Đăng xuất</button>
+</div></div>
+
+<main class="container py-3">
+  <!-- Đăng nhập -->
+  <section id="loginView" class="d-none">
+    <div class="card mx-auto" style="max-width:380px"><div class="card-body">
+      <h5 class="card-title">Đăng nhập quản trị</h5>
+      <form id="loginForm" autocomplete="on">
+        <div class="mb-2"><label class="form-label" for="lEmail">Email</label><input id="lEmail" type="email" class="form-control" required autocomplete="username"></div>
+        <div class="mb-3"><label class="form-label" for="lPass">Mật khẩu</label><input id="lPass" type="password" class="form-control" required autocomplete="current-password"></div>
+        <div id="lErr" class="alert alert-danger py-2 d-none"></div>
+        <button class="btn btn-success w-100">Đăng nhập</button>
+      </form>
+    </div></div>
+  </section>
+
+  <!-- Bảng điều khiển -->
+  <section id="dashView" class="d-none">
+    <div id="stats" class="d-flex flex-wrap gap-2 mb-3"></div>
+    <ul class="nav nav-tabs mb-3">
+      <li class="nav-item"><button class="nav-link active" data-tab="dest">Điểm đến</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="cat">Danh mục (loại hình)</button></li>
+    </ul>
+
+    <div id="tabDest">
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <input id="fq" type="search" class="form-control" style="max-width:260px" placeholder="Tìm theo tên, địa chỉ...">
+        <select id="fcat" class="form-select" style="max-width:220px"><option value="">Tất cả loại hình</option></select>
+        <select id="fst" class="form-select" style="max-width:180px">
+          <option value="">Mọi trạng thái</option>
+          <option value="draft">Nháp</option>
+          <option value="published">Đã công bố</option>
+          <option value="archived">Ngừng hiển thị</option>
+        </select>
+        <button id="addDest" class="btn btn-success ms-auto">+ Thêm điểm đến</button>
+      </div>
+      <div class="table-responsive bg-white border rounded">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <thead class="table-light"><tr><th>#</th><th>Tên</th><th>Loại hình</th><th>Trạng thái</th><th title="Đã có tọa độ">Tọa độ</th><th>Ảnh</th><th>Nguồn</th><th></th></tr></thead>
+          <tbody id="destRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tabCat" class="d-none">
+      <div class="d-flex mb-2"><button id="addCat" class="btn btn-success ms-auto">+ Thêm danh mục</button></div>
+      <div class="table-responsive bg-white border rounded">
+        <table class="table table-sm align-middle mb-0">
+          <thead class="table-light"><tr><th>#</th><th>Tên</th><th>Mô tả</th><th>Số điểm</th><th>Trạng thái</th><th></th></tr></thead>
+          <tbody id="catRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Form điểm đến -->
+<div class="modal fade" id="destModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="destTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <div class="modal-body">
+      <div id="destErr" class="alert alert-danger py-2 d-none"></div>
+      <form id="destForm">
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="row g-2">
+              <div class="col-md-8"><label class="form-label">Tên điểm đến *</label><input name="name" class="form-control" required maxlength="200"></div>
+              <div class="col-md-4"><label class="form-label">Loại hình *</label><select name="category_id" class="form-select" required></select></div>
+              <div class="col-12"><label class="form-label">Mô tả ngắn (hiện trong popup)</label><input name="short_desc" class="form-control" maxlength="300"></div>
+              <div class="col-12"><label class="form-label">Giới thiệu chi tiết</label><textarea name="description" class="form-control" rows="4"></textarea></div>
+              <div class="col-12"><label class="form-label">Địa chỉ <span class="text-muted small">(số nhà/khóm/ấp, đường)</span></label><input name="address" class="form-control" maxlength="300"></div>
+              <!-- Đơn vị hành chính -->
+              <div class="col-md-6">
+                  <label class="form-label" for="area_id">
+                      Đơn vị hành chính
+                      <span class="text-muted small">
+                          (chọn xã/phường khi công bố)
+                      </span>
+                  </label>
+
+                  <select id="area_id" name="area_id" class="form-select">
+                      <option value="">-- Chọn đơn vị hành chính --</option>
+                  </select>
+              </div>
+
+              <!-- Tỉnh được xác định theo đơn vị hành chính -->
+              <div class="col-md-6">
+                  <label class="form-label" for="province">
+                      Tỉnh
+                      <span class="text-muted small">
+                          (tự động xác định)
+                      </span>
+                  </label>
+
+                  <input id="province" name="province"
+                        class="form-control"
+                        placeholder="Tự động hiển thị tỉnh"
+                        readonly>
+              </div>
+              <div class="col-md-6"><label class="form-label">Giờ hoạt động <span class="text-muted small">(chỉ nhập khi có nguồn)</span></label><input name="opening_hours" class="form-control" maxlength="200"></div>
+              <div class="col-md-3"><label class="form-label">Giá vé (đ)</label><input name="ticket_price" type="number" min="0" class="form-control"></div>
+              <div class="col-md-3">
+                  <label class="form-label">Tham quan (phút)</label>
+                  <input name="visit_duration_min"
+                        type="number"
+                        min="1"
+                        step="1"
+                        class="form-control">
+              </div>
+              <div class="col-md-6"><label class="form-label">Ghi chú giá</label><input name="price_note" class="form-control" maxlength="200"></div>
+              <div class="col-md-6"><label class="form-label">Điện thoại</label><input name="phone" class="form-control" maxlength="30"></div>
+              <div class="col-md-6"><label class="form-label">Website</label><input name="website" class="form-control" placeholder="https://..." maxlength="300"></div>
+              <div class="col-md-6"><label class="form-label">Mạng xã hội</label><input name="social_url" class="form-control" placeholder="https://..." maxlength="300"></div>
+              <div class="col-md-4">
+                  <label class="form-label">Trạng thái</label>
+
+                  <select name="status" class="form-select">
+                      <option value="draft">Nháp</option>
+                      <option value="published">Công bố</option>
+                      <option value="archived">Ngừng hiển thị</option>
+                  </select>
+              </div>
+              <div class="col-md-8 small text-muted align-self-end">Chỉ điểm "Công bố" mới hiện trên bản đồ. Công bố cần: mô tả, địa chỉ, xã/phường, tỉnh, tọa độ (trong địa bàn), ít nhất 1 ảnh (có nguồn ảnh) và 1 nguồn dữ liệu.</div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <label class="form-label">Vị trí trên bản đồ <span class="text-muted small">(bấm lên bản đồ để chọn, kéo marker để chỉnh)</span></label>
+            <div id="pickMap"></div>
+            <div class="row g-2 mt-1">
+              <div class="col"><input name="lat" class="form-control" placeholder="Vĩ độ" inputmode="decimal"></div>
+              <div class="col"><input name="lon" class="form-control" placeholder="Kinh độ" inputmode="decimal"></div>
+              <div class="col-auto"><button type="button" id="clearXY" class="btn btn-outline-secondary">Xóa</button></div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div id="extra" class="mt-4 d-none">
+        <hr>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h6>Ảnh <span class="text-muted small">(bắt buộc ghi nguồn/quyền sử dụng ảnh; PNG, JPG, WEBP, tối đa 4 MB)</span></h6>
+            <div id="imgList" class="d-flex flex-wrap gap-3 mb-2"></div>
+            <div class="row g-2">
+              <div class="col-md-12"><input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm"></div>
+              <div class="col-md-6"><input id="imgSource" class="form-control form-control-sm" placeholder="Nguồn ảnh * (VD: ảnh tự chụp, link trang gốc)" maxlength="300"></div>
+              <div class="col-md-4"><input id="imgCaption" class="form-control form-control-sm" placeholder="Chú thích" maxlength="200"></div>
+              <div class="col-md-2"><button type="button" id="imgAdd" class="btn btn-sm btn-outline-success w-100">Tải lên</button></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <h6>Nguồn dữ liệu</h6>
+            <ul id="srcList" class="list-unstyled small mb-2"></ul>
+            <div class="row g-2">
+              <div class="col-12"><input id="srcName" class="form-control form-control-sm" placeholder="Tên nguồn * (VD: Mytour, khảo sát thực địa)" maxlength="150"></div>
+              <div class="col-12"><input id="srcUrl" class="form-control form-control-sm" placeholder="Đường dẫn (https://...)" maxlength="500"></div>
+              <div class="col-7"><input id="srcDate" type="date" class="form-control form-control-sm"></div>
+              <div class="col-5"><button type="button" id="srcAdd" class="btn btn-sm btn-outline-success w-100">Thêm nguồn</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="newHint" class="small text-muted mt-3 d-none">Sau khi bấm "Lưu", cửa sổ này vẫn mở để bạn thêm ảnh và nguồn dữ liệu.</p>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button><button id="destSave" class="btn btn-success">Lưu</button></div>
+  </div></div>
+</div>
+
+<!-- Form danh mục -->
+<div class="modal fade" id="catModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="catTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <div class="modal-body">
+      <div id="catErr" class="alert alert-danger py-2 d-none"></div>
+      <div class="mb-2"><label class="form-label">Tên danh mục *</label><input id="cName" class="form-control" maxlength="80"></div>
+      <div class="mb-2"><label class="form-label">Mô tả</label><textarea id="cDesc" class="form-control" rows="2"></textarea></div>
+      <div>
+          <label class="form-label">Trạng thái</label>
+
+          <select id="cStatus" class="form-select">
+              <option value="active">Đang dùng</option>
+              <option value="inactive">Khóa (không gán cho điểm mới)</option>
+          </select>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button><button id="catSave" class="btn btn-success">Lưu</button></div>
+  </div></div>
+</div>
+
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/admin.js"></script>
+</body></html>

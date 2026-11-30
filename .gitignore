@@ -1,3 +1,18 @@
+# Thư viện Node.js
 node_modules/
+
+# Thông tin cấu hình và bảo mật
 .env
+.env.*
+!.env.example
+
+# Hình ảnh người dùng tải lên
 uploads/
+
+# File sao lưu cơ sở dữ liệu
+*.backup
+*.dump
+*.bak
+
+# File nhật ký
+*.log
