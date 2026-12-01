@@ -258,7 +258,108 @@ function xoaTuyenDuongChiTiet() {
     $('khungChiDuongChiTiet')
         .classList.add('d-none');
 }
+// Cập nhật giao diện nút yêu thích.
+function capNhatNutYeuThich(daYeuThich) {
+    const nutYeuThich = document.getElementById('nutYeuThich');
+    if (daYeuThich) {
+        nutYeuThich.textContent = '♥ Đã yêu thích';
+        nutYeuThich.classList.remove('btn-outline-danger');
+        nutYeuThich.classList.add('btn-danger');
+    } else {
+        nutYeuThich.textContent = '♡ Thêm vào yêu thích';
+        nutYeuThich.classList.remove('btn-danger');
+        nutYeuThich.classList.add('btn-outline-danger');
+    }
+}
+// Kiểm tra điểm đến đã được yêu thích hay chưa.
+async function kiemTraYeuThich(maDiemDen) {
+    try {
+        // Lấy danh sách điểm đến yêu thích.
+        const phanHoi = await fetch('/api/favorites');
+        // Kiểm tra người dùng chưa đăng nhập.
+        if (phanHoi.status === 401) {
+            capNhatNutYeuThich(false);
+            return false;
+        }
+        // Kiểm tra lỗi từ máy chủ.
+        if (!phanHoi.ok) {
+            throw new Error('Không thể tải danh sách yêu thích.');
+        }
+        const danhSachYeuThich = await phanHoi.json();
+        // Kiểm tra điểm đến có trong danh sách hay không.
+        const daYeuThich = danhSachYeuThich.some(
+            function(diemDen) {
+                return Number(diemDen.id) === Number(maDiemDen);
+            }
+        );
+        // Cập nhật giao diện nút.
+        capNhatNutYeuThich(daYeuThich);
+        return daYeuThich;
+    } catch (loi) {
+        console.error(loi);
+        return null;
+    }
+}
+// Thêm hoặc bỏ điểm đến yêu thích.
+async function xuLyYeuThich(maDiemDen) {
+    const nutYeuThich = document.getElementById('nutYeuThich');
+    // Tạm khóa nút để tránh nhấn nhiều lần.
+    nutYeuThich.disabled = true;
+    try {
+        // Kiểm tra phiên đăng nhập.
+        const phanHoiDangNhap = await fetch('/api/auth/me');
+        if (phanHoiDangNhap.status === 401) {
+            alert('Vui lòng đăng nhập để lưu điểm đến yêu thích.');
+            window.location.href = '/dang-nhap';
+            return;
+        }
+        if (!phanHoiDangNhap.ok) {
+            throw new Error('Không thể kiểm tra tài khoản.');
+        }
+        // Kiểm tra trạng thái yêu thích hiện tại.
+        const daYeuThich = await kiemTraYeuThich(maDiemDen);
 
+        if (daYeuThich === null) {
+            throw new Error('Không thể kiểm tra trạng thái yêu thích.');
+        }
+        // Xác định phương thức gửi yêu cầu.
+        let phuongThuc;
+
+        if (daYeuThich) {
+            phuongThuc = 'DELETE';
+        } else {
+            phuongThuc = 'POST';
+        }
+        // Gửi yêu cầu đến máy chủ.
+        const phanHoi = await fetch('/api/favorites', {
+            method: phuongThuc,
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'fetch'
+            },
+            body: JSON.stringify({
+                destination_id: Number(maDiemDen)
+            })
+        });
+        if (phanHoi.status === 401) {
+            alert('Phiên đăng nhập đã hết hạn.');
+            window.location.href = '/dang-nhap';
+            return;
+        }
+        const duLieu = await phanHoi.json();
+        if (!phanHoi.ok) {
+            throw new Error(duLieu.error || 'Không thể lưu thay đổi.');
+        }
+        // Cập nhật trạng thái nút sau khi thành công.
+        capNhatNutYeuThich(!daYeuThich);
+    } catch (loi) {
+        console.error(loi);
+        alert(loi.message);
+    } finally {
+        // Cho phép người dùng tiếp tục nhấn nút.
+        nutYeuThich.disabled = false;
+    }
+}
 async function nearby(d) {
   const lanTaiHienTai = ++lanTaiLanCan;
 
@@ -425,6 +526,16 @@ lopDichVuLanCan = L.layerGroup().addTo(map);
 taoBoLocDichVu(d);
   $('radius').addEventListener('change', () => nearby(d));
   nearby(d);
+  // Kiểm tra trạng thái yêu thích khi mở trang.
+kiemTraYeuThich(d.id);
+
+// Xử lý khi người dùng nhấn nút yêu thích.
+document.getElementById('nutYeuThich')
+    .addEventListener('click', function() {
+
+        xuLyYeuThich(d.id);
+
+    });
 // Xử lý khi nhấn nút chỉ đường
 $('nutChiDuongChiTiet').addEventListener(
     'click',

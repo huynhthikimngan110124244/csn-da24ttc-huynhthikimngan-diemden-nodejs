@@ -58,7 +58,14 @@ async function hienThiTaiKhoan() {
         "Xin chào, " + nguoiDung.full_name
     );
     khungTaiKhoan.appendChild(loiChao);
-
+    // TAO NUT YEU THICH
+    const nutYeuThich = taoPhanTu(
+        "a",
+        "btn btn-sm btn-light text-danger",
+        "♥ Yêu thích",
+        "/yeu-thich"
+    );
+    khungTaiKhoan.appendChild(nutYeuThich);
 // 5. KIEM TRA QUYEN QUAN TRI
     if (nguoiDung.role == "admin") {
         const nutQuanTri = taoPhanTu(

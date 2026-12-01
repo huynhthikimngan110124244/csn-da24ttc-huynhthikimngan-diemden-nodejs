@@ -367,7 +367,152 @@ route('POST', '/api/auth/logout', async (req, res) => {
   return { ok: true };
 });
 route('GET', '/api/auth/me', async (req) => { const s = getSession(req); if (!s) throw new HttpError(401, 'Chưa đăng nhập.'); return s.user; });
+// ==================== ĐIỂM ĐẾN YÊU THÍCH ====================
 
+// Lấy danh sách điểm đến yêu thích của người dùng.
+route('GET', '/api/favorites', async function(req) {
+
+    // Kiểm tra phiên đăng nhập.
+    const phienDangNhap = getSession(req);
+
+    if (!phienDangNhap) {
+        throw new HttpError(401, 'Vui lòng đăng nhập.');
+    }
+
+    // Lấy mã người dùng đang đăng nhập.
+    const maNguoiDung = phienDangNhap.user.id;
+
+    // Truy vấn danh sách điểm đến yêu thích.
+    const ketQua = await db.query(`
+        SELECT
+            destinations.id,
+            destinations.name,
+            destinations.address,
+            destinations.latitude,
+            destinations.longitude,
+            categories.name AS category_name,
+            favorites.created_at
+        FROM favorites
+        INNER JOIN destinations
+            ON favorites.destination_id = destinations.id
+        LEFT JOIN categories
+            ON destinations.category_id = categories.id
+        WHERE favorites.user_id = $1
+            AND destinations.status = 'published'
+        ORDER BY favorites.created_at DESC
+    `, [maNguoiDung]);
+
+    return ketQua.rows;
+});
+// Thêm điểm đến vào danh sách yêu thích.
+route('POST', '/api/favorites', async function(req) {
+
+    // Kiểm tra phiên đăng nhập.
+    const phienDangNhap = getSession(req);
+
+    if (!phienDangNhap) {
+        throw new HttpError(401, 'Vui lòng đăng nhập.');
+    }
+
+    // Kiểm tra yêu cầu gửi từ giao diện.
+    if (req.headers['x-requested-with'] !== 'fetch') {
+        throw new HttpError(403, 'Yêu cầu không hợp lệ.');
+    }
+
+    // Nhận dữ liệu từ giao diện.
+    const duLieu = await readBody(req);
+
+    // Lấy mã người dùng và mã điểm đến.
+    const maNguoiDung = phienDangNhap.user.id;
+    const maDiemDen = Number(duLieu?.destination_id);
+
+    // Kiểm tra mã điểm đến.
+    if (!Number.isInteger(maDiemDen) ||
+        maDiemDen <= 0 ||
+        maDiemDen > 2147483647) {
+        throw bad('Mã điểm đến không hợp lệ.');
+    }
+
+    // Kiểm tra điểm đến có tồn tại và đã công bố.
+    const diemDen = await db.query(`
+        SELECT id
+        FROM destinations
+        WHERE id = $1
+            AND status = 'published'
+    `, [maDiemDen]);
+
+    if (diemDen.rowCount === 0) {
+        throw new HttpError(
+            404,
+            'Không tìm thấy điểm đến đã công bố.'
+        );
+    }
+
+    // Lưu điểm đến vào danh sách yêu thích.
+    const ketQua = await db.query(`
+        INSERT INTO favorites (
+            user_id,
+            destination_id
+        )
+        VALUES ($1, $2)
+        ON CONFLICT (user_id, destination_id)
+        DO NOTHING
+    `, [maNguoiDung, maDiemDen]);
+
+    // Kiểm tra điểm đến đã được yêu thích trước đó.
+    if (ketQua.rowCount === 0) {
+        return {
+            ok: true,
+            message: 'Điểm đến đã có trong danh sách yêu thích.'
+        };
+    }
+
+    // Trả về kết quả thành công.
+    return {
+        ok: true,
+        message: 'Đã thêm điểm đến vào danh sách yêu thích.'
+    };
+});
+// Xóa điểm đến khỏi danh sách yêu thích.
+route('DELETE', '/api/favorites', async function(req) {
+
+    // Kiểm tra phiên đăng nhập.
+    const phienDangNhap = getSession(req);
+
+    if (!phienDangNhap) {
+        throw new HttpError(401, 'Vui lòng đăng nhập.');
+    }
+
+    // Kiểm tra yêu cầu gửi từ giao diện.
+    if (req.headers['x-requested-with'] !== 'fetch') {
+        throw new HttpError(403, 'Yêu cầu không hợp lệ.');
+    }
+
+    // Lấy mã người dùng đang đăng nhập.
+    const maNguoiDung = phienDangNhap.user.id;
+
+    // Đọc dữ liệu được gửi lên.
+    const duLieu = await readBody(req);
+
+    const maDiemDen = Number(duLieu.destination_id);
+
+    // Kiểm tra mã điểm đến.
+    if (!Number.isInteger(maDiemDen) || maDiemDen <= 0) {
+        throw new HttpError(400, 'Mã điểm đến không hợp lệ.');
+    }
+
+    // Xóa điểm đến yêu thích của người dùng.
+    await db.query(`
+        DELETE FROM favorites
+        WHERE user_id = $1
+        AND destination_id = $2
+    `, [maNguoiDung, maDiemDen]);
+
+    return {
+        ok: true,
+        message: 'Đã xóa điểm đến yêu thích.'
+    };
+});
 // Quản trị: danh sách đơn vị hành chính.
 route('GET', '/api/admin/areas', async function(req) {
     requireAdmin(req);
@@ -754,8 +899,42 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/dang-ky') {
         return serveFile(res, PUBLIC, 'tai-khoan.html', false);
     }
-    const rel = pathname === '/' ? 'index.html' : pathname === '/admin' ? 'admin.html' : decodeURIComponent(pathname.slice(1));
-    return serveFile(res, PUBLIC, rel, false);
+    // Mở trang danh sách điểm đến yêu thích.
+    if (pathname === '/yeu-thich') {
+        return serveFile(res, PUBLIC, 'yeu-thich.html', false);
+    }
+    // Kiểm tra quyền truy cập trang quản trị.
+if (pathname === '/admin' || pathname === '/admin.html') {
+
+    // Lấy phiên đăng nhập hiện tại.
+    const phienDangNhap = getSession(req);
+
+    // Chưa đăng nhập thì chuyển đến trang đăng nhập chung.
+    if (!phienDangNhap) {
+        res.writeHead(302, {
+            Location: '/dang-nhap'
+        });
+        return res.end();
+    }
+
+    // Không phải quản trị viên thì chuyển về trang chủ.
+    if (phienDangNhap.user.role !== 'admin') {
+        res.writeHead(302, {
+            Location: '/'
+        });
+        return res.end();
+    }
+
+    // Cho phép quản trị viên truy cập trang quản trị.
+    return serveFile(res, PUBLIC, 'admin.html', false);
+}
+
+// Xác định tệp cần hiển thị.
+const rel = pathname === '/'
+    ? 'index.html'
+    : decodeURIComponent(pathname.slice(1));
+
+return serveFile(res, PUBLIC, rel, false);
   } catch (e) {
     if (e instanceof HttpError) return send(res, e.status, { error: e.message, details: e.details });
     if (e.code === '23505') return send(res, 409, { error: 'Giá trị bị trùng với bản ghi đã có (tên hoặc slug phải là duy nhất).' });

@@ -35,21 +35,22 @@ async function api(method, url, body) {
 const err = (id, msg) => { const e = $(id); e.textContent = msg || ''; show(e, !!msg); };
 
 // ---------- đăng nhập ----------
-function showLogin() { show($('loginView'), true); show($('dashView'), false); show($('logout'), false); $('who').textContent = ''; }
+// Chuyển đến trang đăng nhập chung
+function showLogin() {
+    window.location.replace('/dang-nhap');
+}
  // Hiển thị trang quản trị sau khi đăng nhập thành công.
 async function enter(user) {
-    // Kiểm tra quyền quản trị.
-    if (user.role !== 'admin') {
-        showLogin();
+// Kiểm tra quyền quản trị
+if (user.role !== 'admin') {
+    alert('Bạn không có quyền truy cập trang quản trị.');
 
-        err('lErr', 'Tài khoản "' + user.email +
-            '" không có quyền quản trị. Hãy đăng nhập bằng tài khoản quản trị viên.');
+    window.location.replace('/');
 
-        return;
-    }
+    return;
+}
 
     // Hiển thị giao diện quản trị.
-    show($('loginView'), false);
     show($('dashView'), true);
     show($('logout'), true);
 
@@ -65,12 +66,20 @@ async function enter(user) {
     // Cập nhật thống kê và danh sách dữ liệu.
     await refreshAll();
 }
-$('loginForm').addEventListener('submit', async e => {
-  e.preventDefault(); err('lErr');
-  try { const u = await api('POST', '/api/auth/login', { email: $('lEmail').value, password: $('lPass').value }); $('lPass').value = ''; await enter(u); }
-  catch (x) { err('lErr', x.message); }
+
+// Đăng xuất tài khoản quản trị viên
+$('logout').addEventListener('click', async function () {
+    try {
+        // Gửi yêu cầu đăng xuất đến máy chủ
+        await api('POST', '/api/auth/logout');
+
+        // Quay về trang chủ
+        window.location.replace('/');
+    } catch (loi) {
+        console.error(loi);
+        alert('Đăng xuất không thành công.');
+    }
 });
-$('logout').addEventListener('click', async () => { await api('POST', '/api/auth/logout').catch(() => {}); showLogin(); });
 api('GET', '/api/auth/me').then(enter).catch(showLogin);
 
 // ---------- tab ----------
