@@ -267,11 +267,80 @@ const route = (method, pattern, handler) => routes.push({ method, re: new RegExp
 route('GET', '/api/categories', async () => (await db.query(
   `SELECT c.id, c.name, c.slug, count(d.id) FILTER (WHERE d.status='published')::int AS published_count
    FROM categories c LEFT JOIN destinations d ON d.category_id=c.id WHERE c.status='active' GROUP BY c.id ORDER BY c.name`)).rows);
-
-route('GET', '/api/destinations', async (req, res, p, url) => {
-  const q = url.searchParams.get('q') || '', cat = Number(url.searchParams.get('category')) || null;
-  const rows = (await db.query(DEST_SELECT + " WHERE d.status='published' AND d.latitude IS NOT NULL" + (cat ? ' AND d.category_id=$1' : '') + ' ORDER BY d.name', cat ? [cat] : [])).rows;
-  return rows.filter(d => matches(d, q)).map(({ description, ...d }) => d);
+// Công khai: lấy danh sách khu vực.
+route('GET', '/api/areas', async function(req) {
+    const ketQua = await db.query(`
+        SELECT
+            id,
+            name
+        FROM areas
+        WHERE level = 'ward'
+        ORDER BY name
+    `);
+    return ketQua.rows;
+});
+// Công khai: lấy và lọc danh sách điểm đến.
+route('GET', '/api/destinations', async function(req, res, p, url) {
+    // Lấy từ khóa tìm kiếm.
+    const tuKhoa = url.searchParams.get('q') || '';
+    // Lấy mã loại hình.
+    const maLoaiHinh = Number(
+        url.searchParams.get('category')
+    ) || null;
+    // Lấy mã khu vực.
+    const maKhuVuc = Number(
+        url.searchParams.get('area')
+    ) || null;
+    // Lấy mức giá: free = miễn phí, paid = có thu phí.
+    // Điểm chưa có thông tin giá vé (NULL) không thuộc nhóm nào.
+    const mucGia = url.searchParams.get('price');
+    // Các điều kiện bắt buộc.
+    const dieuKien = [
+        "d.status = 'published'",
+        "d.latitude IS NOT NULL"
+    ];
+    // Danh sách tham số truyền vào câu SQL.
+    const thamSo = [];
+    // Lọc theo loại hình.
+    if (maLoaiHinh !== null) {
+        thamSo.push(maLoaiHinh);
+        dieuKien.push(
+            'd.category_id = $' + thamSo.length
+        );
+    }
+    // Lọc theo khu vực.
+    if (maKhuVuc !== null) {
+        thamSo.push(maKhuVuc);
+        dieuKien.push(
+            'd.area_id = $' + thamSo.length
+        );
+    }
+    // Lọc theo mức giá vé.
+    if (mucGia === 'free') {
+        dieuKien.push('d.ticket_price = 0');
+    } else if (mucGia === 'paid') {
+        dieuKien.push('d.ticket_price > 0');
+    }
+    // Tạo câu truy vấn SQL.
+    const cauTruyVan = DEST_SELECT +
+        ' WHERE ' + dieuKien.join(' AND ') +
+        ' ORDER BY d.name';
+    // Truy vấn cơ sở dữ liệu.
+    const ketQua = await db.query(
+        cauTruyVan,
+        thamSo
+    );
+    // Lọc theo từ khóa tìm kiếm.
+    const danhSachDiemDen = ketQua.rows.filter(
+        function(diemDen) {
+            return matches(diemDen, tuKhoa);
+        }
+    );
+    // Loại bỏ mô tả chi tiết khỏi danh sách.
+    return danhSachDiemDen.map(function(diemDen) {
+        const { description, ...thongTin } = diemDen;
+        return thongTin;
+    });
 });
 route('GET', '/api/destinations/:id', (req, res, p) => loadDetail(Number(p.id), true));
 

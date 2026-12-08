@@ -14,14 +14,19 @@
       #main{flex:1;display:flex;min-height:0}
       #side{width:340px;max-width:40%;display:flex;flex-direction:column;border-right:1px solid #dee2e6;background:#fff}
       #list{overflow:auto;flex:1}
-      #list .item{cursor:pointer;padding:8px 12px;border-bottom:1px solid #eee}
+      #list .item{cursor:pointer;padding:8px 12px;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:flex-start}
       #list .item:hover{background:#f1f8f4}
+      #list .item.active{background:#e3f4ea;box-shadow:inset 4px 0 0 #198754}
+      #list .item:focus-visible{outline:2px solid #198754;outline-offset:-2px}
       #list .name{font-weight:600}
+      #list .thumb{width:64px;height:64px;flex:none;border-radius:6px;object-fit:cover;background:#e9ecef}
+      #list .thumb.none{display:flex;align-items:center;justify-content:center;font-size:24px}
+      #list .tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:10px;background:#e9f5ee;color:#146c43;margin-right:4px}
       #map{flex:1}
       /* Nút trong popup: màu cố định, không hiệu ứng (hover/focus/chuyển động) */
       .leaflet-container a.popup-btn,.leaflet-container a.popup-btn:hover,.leaflet-container a.popup-btn:focus,.leaflet-container a.popup-btn:active{display:inline-block;background:#198754;color:#fff;border:0;border-radius:4px;padding:4px 12px;font-size:14px;text-decoration:none;transition:none;box-shadow:none;outline:none}
       .popup-img{width:100%;max-height:120px;object-fit:cover;border-radius:4px;margin-bottom:6px}
-      @media (max-width:768px){#main{flex-direction:column-reverse}#side{width:100%;max-width:none;height:38%;border-right:0;border-top:1px solid #dee2e6}#map{flex:1}}
+      @media (max-width:768px){#main{flex-direction:column-reverse}#side{width:100%;max-width:none;height:40%;border-right:0;border-top:1px solid #dee2e6}#map{flex:1}#list .thumb{width:52px;height:52px}}
       /* Định dạng icon dịch vụ trên bản đồ */
       .icon-dich-vu {
       background-color: white;
@@ -55,40 +60,45 @@
     <header>
       <div class="d-flex flex-wrap align-items-center gap-2">
         <span class="title me-2">Bản đồ điểm đến Trà Vinh</span>
-        <input id="q" type="search" class="form-control form-control-sm" style="max-width:260px" placeholder="Tìm theo tên, địa chỉ, loại..." aria-label="Tìm kiếm điểm đến">
-        <select id="cat" class="form-select form-select-sm" style="max-width:220px" aria-label="Lọc theo loại hình"><option value="">Tất cả loại hình</option></select>
-        <!-- Nút xác định vị trí người dùng -->
-        <button id="nutViTri"
-                type="button"
-                class="btn btn-outline-light btn-sm">
-            📍 Vị trí của tôi
+        <span id="info" class="small"></span>
+        <!-- Nút mở/đóng bộ lọc (chỉ hiện trên màn hình nhỏ) -->
+        <button id="nutBoLoc" type="button" class="btn btn-outline-light btn-sm d-md-none ms-auto"
+                data-bs-toggle="collapse" data-bs-target="#boLoc" aria-controls="boLoc" aria-expanded="false">
+            ☰ Tìm kiếm và bộ lọc
         </button>
+        <div id="auth" class="d-flex align-items-center gap-2 ms-md-auto"></div>
+      </div>
+      <!-- Khu vực tìm kiếm và bộ lọc: luôn hiện trên máy tính, thu gọn được trên điện thoại -->
+      <div id="boLoc" class="collapse d-md-flex flex-wrap align-items-center gap-2 mt-2">
+        <input id="q" type="search" class="form-control form-control-sm" style="max-width:260px" placeholder="Tìm theo tên, địa chỉ, loại..." aria-label="Tìm kiếm điểm đến">
+        <select id="cat" class="form-select form-select-sm" style="max-width:200px" aria-label="Lọc theo loại hình">
+          <option value="">Tất cả loại hình</option>
+        </select>
+        <select id="khuVuc" class="form-select form-select-sm" style="width:170px" aria-label="Lọc theo khu vực">
+            <option value="">Tất cả khu vực</option>
+        </select>
+        <!-- Lọc theo mức giá vé -->
+        <select id="giaVe" class="form-select form-select-sm" style="width:150px" aria-label="Lọc theo giá vé">
+            <option value="">Mọi mức giá</option>
+            <option value="free">Miễn phí</option>
+            <option value="paid">Có thu phí</option>
+        </select>
+        <span class="vr d-none d-md-block text-white"></span>
+        <!-- Nút xác định vị trí người dùng -->
+        <button id="nutViTri" type="button" class="btn btn-outline-light btn-sm">📍 Vị trí của tôi</button>
         <!-- Chọn bán kính tìm kiếm -->
-        <select id="banKinhTimKiem"
-                class="form-select form-select-sm"
-                style="width:auto">
+        <select id="banKinhTimKiem" class="form-select form-select-sm" style="width:auto" aria-label="Bán kính tìm kiếm">
             <option value="1">1 km</option>
             <option value="2">2 km</option>
             <option value="5" selected>5 km</option>
             <option value="10">10 km</option>
             <option value="20">20 km</option>
         </select>
-
         <!-- Nút tìm kiếm gần người dùng -->
-        <button id="nutTimGanToi"
-                type="button"
-                class="btn btn-light btn-sm">
-            🔍 Tìm gần tôi
-        </button>
-
+        <button id="nutTimGanToi" type="button" class="btn btn-light btn-sm">🔍 Tìm gần tôi</button>
         <!-- Nút hủy tìm kiếm -->
-        <button id="nutHuyTimKiem"
-                type="button"
-                class="btn btn-outline-light btn-sm d-none">
-            Hủy
-        </button>
-        <span id="info" class="small ms-1"></span>
-        <div id="auth" class="d-flex align-items-center gap-2 ms-auto"></div>
+        <button id="nutHuyTimKiem" type="button" class="btn btn-outline-light btn-sm d-none">Hủy</button>
+        <button id="nutXoaLoc" type="button" class="btn btn-link btn-sm text-white d-none">Xóa bộ lọc</button>
       </div>
     </header>
 <div id="main">

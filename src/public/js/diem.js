@@ -360,6 +360,89 @@ async function xuLyYeuThich(maDiemDen) {
         nutYeuThich.disabled = false;
     }
 }
+// Tạo trình chiếu hình ảnh của điểm đến.
+function taoTrinhChieuAnh(diemDen) {
+    const khungAnh = $('gallery');
+    khungAnh.replaceChildren();
+    // Kiểm tra điểm đến có hình ảnh hay không.
+    if (!diemDen.images || diemDen.images.length === 0) {
+        return;
+    }
+    // Sắp xếp ảnh đại diện lên đầu danh sách.
+    const danhSachAnh = [...diemDen.images];
+
+    danhSachAnh.sort(function(anhThuNhat, anhThuHai) {
+        return Number(Boolean(anhThuHai.is_cover)) -
+               Number(Boolean(anhThuNhat.is_cover));
+    });
+    // Vị trí ảnh đang hiển thị.
+    let viTriAnh = 0;
+    // Tạo khung trình chiếu.
+    const khungTrinhChieu = document.createElement('div');
+    khungTrinhChieu.className = 'khung-trinh-chieu';
+    // Tạo phần tử hình ảnh.
+    const hinhAnh = document.createElement('img');
+    // Tạo phần hiển thị chú thích và nguồn ảnh.
+    const chuThich = document.createElement('div');
+    chuThich.className = 'chu-thich-anh';
+    // Tạo phần hiển thị số thứ tự ảnh.
+    const soThuTu = document.createElement('span');
+    soThuTu.className = 'so-thu-tu-anh';
+    // Cập nhật hình ảnh đang được chọn.
+    function hienThiAnh() {
+        const anhHienTai = danhSachAnh[viTriAnh];
+        hinhAnh.src = anhHienTai.file_path;
+        hinhAnh.alt = anhHienTai.caption || diemDen.name;
+        chuThich.textContent =
+            (anhHienTai.caption
+                ? anhHienTai.caption + ' - '
+                : '') +
+            'Nguồn ảnh: ' +
+            (anhHienTai.image_source || 'Chưa cập nhật');
+        soThuTu.textContent =
+            (viTriAnh + 1) + ' / ' + danhSachAnh.length;
+    }
+    khungTrinhChieu.appendChild(hinhAnh);
+    // Chỉ tạo nút chuyển ảnh khi có nhiều ảnh.
+    if (danhSachAnh.length > 1) {
+        // Nút chuyển về ảnh trước.
+        const nutAnhTruoc = document.createElement('button');
+        nutAnhTruoc.type = 'button';
+        nutAnhTruoc.className =
+            'nut-chuyen-anh nut-anh-truoc';
+        nutAnhTruoc.textContent = '❮';
+        nutAnhTruoc.setAttribute('aria-label', 'Ảnh trước');
+        nutAnhTruoc.addEventListener('click', function() {
+            viTriAnh--;
+            if (viTriAnh < 0) {
+                viTriAnh = danhSachAnh.length - 1;
+            }
+            hienThiAnh();
+        });
+        // Nút chuyển đến ảnh tiếp theo.
+        const nutAnhSau = document.createElement('button');
+        nutAnhSau.type = 'button';
+        nutAnhSau.className =
+            'nut-chuyen-anh nut-anh-sau';
+        nutAnhSau.textContent = '❯';
+        nutAnhSau.setAttribute('aria-label', 'Ảnh tiếp theo');
+        nutAnhSau.addEventListener('click', function() {
+            viTriAnh++;
+            if (viTriAnh >= danhSachAnh.length) {
+                viTriAnh = 0;
+            }
+            hienThiAnh();
+        });
+        khungTrinhChieu.appendChild(nutAnhTruoc);
+        khungTrinhChieu.appendChild(nutAnhSau);
+        khungTrinhChieu.appendChild(soThuTu);
+    }
+    // Đưa khung trình chiếu vào trang chi tiết.
+    khungAnh.appendChild(khungTrinhChieu);
+    khungAnh.appendChild(chuThich);
+    // Hiển thị ảnh đầu tiên.
+    hienThiAnh();
+}
 async function nearby(d) {
   const lanTaiHienTai = ++lanTaiLanCan;
 
@@ -501,8 +584,8 @@ if (r.items.length > 0) {
   document.title = d.name + ' - Bản đồ điểm đến Trà Vinh';
   $('dName').textContent = d.name; $('dCat').textContent = d.category;
   $('dSvc').replaceChildren(...(d.services || []).map(s => h('span', { class: 'badge text-bg-light border me-1' }, s)));
-  $('gallery').replaceChildren(...d.images.map(i => h('figure', { class: 'm-0' }, h('img', { src: i.file_path, alt: i.caption || d.name }),
-    h('figcaption', { class: 'small text-muted' }, (i.caption ? i.caption + ' - ' : '') + 'Nguồn ảnh: ' + i.image_source))));
+ // Hiển thị trình chiếu hình ảnh điểm đến.
+taoTrinhChieuAnh(d);
   $('dDesc').textContent = d.description || d.short_desc || '';
   const area = [d.ward, d.province].filter(Boolean).join(', ');
   $('dInfo').replaceChildren(...[
@@ -511,8 +594,48 @@ if (r.items.length > 0) {
     row('Thời gian tham quan', d.visit_duration_min ? d.visit_duration_min + ' phút' : null),
     row('Điện thoại', d.phone), row('Website', link(d.website)), row('Mạng xã hội', link(d.social_url)),
     row('Tọa độ', d.lat != null ? d.lat.toFixed(6) + ', ' + d.lon.toFixed(6) : null)].filter(Boolean));
-  $('dSrc').replaceChildren(...(d.sources.length ? [h('b', {}, 'Nguồn dữ liệu: '),
-    ...d.sources.map((s, i) => [i ? '; ' : '', s.source_url ? h('a', { href: s.source_url, target: '_blank', rel: 'noopener noreferrer' }, s.source_name) : s.source_name, s.retrieved_at ? ' (' + s.retrieved_at + ')' : ''])] : []));
+ // Hiển thị nguồn dữ liệu của điểm đến.
+const khungNguonDuLieu = $('dSrc');
+// Xóa nội dung cũ.
+khungNguonDuLieu.replaceChildren();
+// Kiểm tra điểm đến có nguồn dữ liệu hay không.
+if (d.sources && d.sources.length > 0) {
+    const tieuDe = document.createElement('strong');
+    tieuDe.textContent = 'Nguồn dữ liệu: ';
+    khungNguonDuLieu.appendChild(tieuDe);
+    d.sources.forEach(function(nguon, viTri) {
+        // Chỉ lấy tên trang, bỏ tiêu đề bài viết.
+        const tenTrang = nguon.source_name.split(' - ')[0].trim();
+        // Thêm dấu phân cách giữa các nguồn.
+        if (viTri > 0) {
+            khungNguonDuLieu.append(' | ');
+        }
+        // Kiểm tra đường dẫn nguồn.
+        if (nguon.source_url &&
+            /^https?:\/\//i.test(nguon.source_url)) {
+            const lienKet = document.createElement('a');
+            lienKet.href = nguon.source_url;
+            lienKet.textContent = tenTrang;
+            lienKet.target = '_blank';
+            lienKet.rel = 'noopener noreferrer';
+            lienKet.className = 'text-primary text-decoration-underline';
+            lienKet.title = nguon.source_name;
+            khungNguonDuLieu.appendChild(lienKet);
+        } else {
+            khungNguonDuLieu.append(tenTrang);
+        }
+    });
+}
+  // Liên kết mở Google Maps và nút sao chép địa chỉ.
+  // Truyền tên địa điểm kèm xã/phường, tỉnh để Google Maps hiện thẻ địa điểm; thiếu thông tin thì dùng tọa độ.
+  const tuKhoaBanDo = [d.name, area].filter(Boolean).join(', ');
+  $('nutGoogleMaps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(tuKhoaBanDo || (d.lat + ',' + d.lon));
+  $('nutSaoChepDiaChi').addEventListener('click', async function() {
+    const noiDung = [d.address, area].filter(Boolean).join(', ') || d.name;
+    try { await navigator.clipboard.writeText(noiDung); this.textContent = '✔ Đã sao chép'; }
+    catch { this.textContent = 'Không sao chép được'; }
+    setTimeout(() => { this.textContent = '📋 Sao chép địa chỉ'; }, 2000);
+  });
   $('state').classList.add('d-none'); $('content').classList.remove('d-none');
 
   map = L.map('miniMap').setView([d.lat, d.lon], 15);
